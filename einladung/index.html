@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einladung – Brick</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Einladung, ein Objekt in Brick gemeinsam anzusehen oder zu bearbeiten.">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../"><img src="../icon.png" alt=""><span class="appname">Brick</span></a>
+<nav><a href="../schnellcheck/">Schnellcheck</a><a href="../support/">Support</a><a href="../datenschutz/">Datenschutz</a><a href="../impressum/">Impressum</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Einladung zu einem Objekt</h1>
+<p class="lead" id="status">Jemand möchte ein Objekt aus <span class="appname">Brick</span> mit dir teilen.</p>
+
+<div id="aktion" hidden>
+<p><a class="badge" id="oeffnen" href="#">In <span class="appname">Brick</span> öffnen</a></p>
+<h2>So geht es</h2>
+<div class="card">
+<p>1. Öffne die Einladung mit dem Knopf oben. Dafür brauchst du <span class="appname">Brick</span> auf deinem iPhone und ein kostenloses Konto.</p>
+<p>2. Du siehst, wer dich einlädt und um welches Objekt es geht. Erst wenn du annimmst, erscheint es in deiner Liste.</p>
+<p>3. Öffnet sich die App nicht? Kopiere den Link und füge ihn in <span class="appname">Brick</span> unter Einstellungen → Konto → „Einladungslink einfügen“ ein.</p>
+<p><a class="badge" id="kopieren" href="#">Link kopieren</a> <span class="muted" id="kopiert"></span></p>
+</div>
+<h2>Noch kein Brick?</h2>
+<p><a href="https://apps.apple.com/de/app/brick/id6840076302">Brick im App Store laden</a>, ein Konto anlegen und danach diesen Link noch einmal öffnen.</p>
+</div>
+
+<p class="muted">Der Link gilt 14 Tage und kann einmal angenommen werden. Diese Seite sendet ihn an keinen Server, er wird erst in der App geprüft.</p>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var token = location.hash.slice(1).toLowerCase();
+  if (!/^[a-f0-9]{24,64}$/.test(token)) {
+    status.textContent = 'Dieser Link ist unvollständig. Bitte den ganzen Einladungslink verwenden oder um einen neuen bitten.';
+    return;
+  }
+  document.getElementById('oeffnen').href = 'brick://einladung/' + token;
+  document.getElementById('aktion').hidden = false;
+  document.getElementById('kopieren').addEventListener('click', function (e) {
+    e.preventDefault();
+    var hinweis = document.getElementById('kopiert');
+    if (!navigator.clipboard) { hinweis.textContent = 'Bitte den Link aus der Adresszeile kopieren.'; return; }
+    navigator.clipboard.writeText(location.href).then(
+      function () { hinweis.textContent = 'Kopiert.'; },
+      function () { hinweis.textContent = 'Bitte den Link aus der Adresszeile kopieren.'; }
+    );
+  });
+})();
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<span>© 2026 Philipp Bühl</span>
+<span><a href="../support/">Support</a> · <a href="../datenschutz/">Datenschutz</a> · <a href="../impressum/">Impressum</a></span>
+</div></footer>
+</body>
+</html>
