@@ -95,7 +95,7 @@ h3{font-size:18px;margin:0 0 6px}
 .liste li svg{width:24px;height:24px;stroke:var(--accentText);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .liste b{display:block}
 .liste span{color:var(--ink2);font-size:16px}
-.handys{display:flex;justify-content:center;gap:22px}
+.handys{display:flex;justify-content:center;align-items:flex-start;gap:22px}
 .handys .handy{position:static;width:46%;min-width:0;max-width:280px}
 .handys .handy:last-child{margin-top:60px}
 
@@ -190,7 +190,7 @@ code{font-size:.92em;background:var(--soft);border-radius:5px;padding:1px 5px}
 .gegenueber h3{margin:0 0 14px}
 .gegenueber .neu h3{color:var(--accentText)}
 .gegenueber ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:15px}
-.gegenueber li{display:grid;grid-template-columns:20px 1fr;gap:8px;line-height:1.4}
+.gegenueber li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;line-height:1.4;overflow-wrap:anywhere}
 .gegenueber .alt li::before{content:"✕";color:var(--ink2);opacity:.7}
 .gegenueber .neu li::before{content:"✓";color:var(--gain);font-weight:700}
 .spar{display:inline-block;width:fit-content;align-self:flex-start;background:var(--gainSoft);color:var(--gain);font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:6px}
