@@ -12,9 +12,15 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="../"><img src="../icon.png" alt=""><span class="appname">Brick</span></a>
-<nav><a href="../schnellcheck/">Schnellcheck</a><a href="../support/">Support</a><a href="../datenschutz/">Datenschutz</a><a href="../impressum/">Impressum</a></nav>
+<header><div class="weit">
+<a class="brand" href="../"><img src="../icon.png" alt=""><span>Brick</span></a>
+<nav>
+<a href="../#funktionen">Funktionen</a>
+<a href="../#geraete">Geräte</a>
+<a href="../#preise">Preise</a>
+<a href="../#fragen">Fragen</a>
+<a class="knopf" href="https://app.brick.philippbuehl.com">Brick öffnen</a>
+</nav>
 </div></header>
 <main><div class="wrap">
 
@@ -22,19 +28,20 @@
 <p class="lead" id="status">Jemand möchte ein Objekt aus <span class="appname">Brick</span> mit dir teilen.</p>
 
 <div id="aktion" hidden>
-<p><a class="badge" id="oeffnen" href="#">In <span class="appname">Brick</span> öffnen</a></p>
+<p style="display:flex;flex-wrap:wrap;gap:10px"><a class="knopf" id="oeffnen" href="#">In der iPhone-App öffnen</a> <a class="knopf neben" id="browser" href="https://app.brick.philippbuehl.com">Im Browser öffnen</a></p>
 <h2>So geht es</h2>
 <div class="card">
-<p>1. Öffne die Einladung mit dem Knopf oben. Dafür brauchst du <span class="appname">Brick</span> auf deinem iPhone und ein kostenloses Konto.</p>
+<p>1. Öffne die Einladung mit einem der Knöpfe oben: in der iPhone-App oder direkt im Browser. Du brauchst dafür ein kostenloses Konto.</p>
 <p>2. Du siehst, wer dich einlädt und um welches Objekt es geht. Erst wenn du annimmst, erscheint es in deiner Liste.</p>
 <p>3. Öffnet sich die App nicht? Kopiere den Link und füge ihn in <span class="appname">Brick</span> unter Einstellungen → Konto → „Einladungslink einfügen“ ein.</p>
 <p><a class="badge" id="kopieren" href="#">Link kopieren</a> <span class="muted" id="kopiert"></span></p>
 </div>
 <h2>Noch kein Brick?</h2>
-<p><a href="https://apps.apple.com/de/app/brick/id6840076302">Brick im App Store laden</a>, ein Konto anlegen und danach diesen Link noch einmal öffnen.</p>
+<p>Öffne die Einladung einfach im Browser, dort kannst du dir direkt ein Konto anlegen. Oder lade <span class="appname">Brick</span> auf dein iPhone und öffne den Link danach noch einmal.</p>
+<p><a class="appstore" href="https://apps.apple.com/de/app/brick/id6840076302" aria-label="Brick im App Store laden"><img class="hell" src="../bilder/appstore-black.svg" alt="Laden im App Store"><img class="dunkel" src="../bilder/appstore-white.svg" alt="Laden im App Store"></a></p>
 </div>
 
-<p class="muted">Der Link gilt 14 Tage und kann einmal angenommen werden. Diese Seite sendet ihn an keinen Server, er wird erst in der App geprüft.</p>
+<p class="muted">Der Link gilt 14 Tage und kann einmal angenommen werden. Diese Seite sendet ihn an keinen Server, er wird erst in Brick geprüft.</p>
 <script>
 (function () {
   var status = document.getElementById('status');
@@ -44,6 +51,7 @@
     return;
   }
   document.getElementById('oeffnen').href = 'brick://einladung/' + token;
+  document.getElementById('browser').href = 'https://app.brick.philippbuehl.com/einladung/' + token;
   document.getElementById('aktion').hidden = false;
   document.getElementById('kopieren').addEventListener('click', function (e) {
     e.preventDefault();
@@ -58,9 +66,10 @@
 </script>
 
 </div></main>
-<footer><div class="wrap">
-<span>© 2026 Philipp Bühl</span>
-<span><a href="../support/">Support</a> · <a href="../datenschutz/">Datenschutz</a> · <a href="../impressum/">Impressum</a></span>
+<footer><div class="weit">
+<a class="brand" href="../" style="font-size:17px"><img src="../icon.png" alt="" style="width:26px;height:26px;border-radius:7px"><span>Brick</span></a>
+<div class="links"><a href="https://app.brick.philippbuehl.com">Web-App</a><a href="../support/">Support</a><a href="../datenschutz/">Datenschutz</a><a href="../impressum/">Impressum</a></div>
+<span>© 2026 · Entwickelt von Philipp Bühl</span>
 </div></footer>
 </body>
 </html>
