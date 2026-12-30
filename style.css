@@ -58,9 +58,16 @@ nav a.knopf,nav a.knopf:hover{color:#fff}
 .fenster .leiste{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
 .fenster .leiste i{width:11px;height:11px;border-radius:50%;background:var(--line)}
 .fenster .leiste b{margin-left:14px;font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:1px 12px}
-.handy{position:absolute;right:-8px;bottom:0;width:23%;min-width:150px;border-radius:34px;border:8px solid #15120c;background:#15120c;box-shadow:var(--shadow);overflow:hidden}
-.handy img{border-radius:26px}
-@media (prefers-color-scheme:dark){.handy{border-color:#000;background:#000;outline:1px solid #3A3325}}
+/* iPhone-Gehäuse: Metallrahmen, schwarzer Displayrand, Dynamic Island, Seitentasten */
+.handy{position:absolute;right:-8px;bottom:0;width:23%;min-width:150px;padding:1.3%;border-radius:15.5%/7.4%;
+  background:linear-gradient(145deg,#8d8a86 0%,#3d3b39 22%,#24231f 50%,#4a4844 78%,#9a968f 100%);
+  box-shadow:0 34px 60px -22px rgba(40,25,5,.55),0 10px 22px -8px rgba(40,25,5,.25)}
+.handy::before,.handy::after{content:"";position:absolute;background:linear-gradient(90deg,#55524d,#2b2a27);border-radius:3px}
+.handy::before{left:-1.6%;top:18%;width:1.6%;height:6%}
+.handy::after{right:-1.6%;top:24%;width:1.6%;height:10%;background:linear-gradient(270deg,#55524d,#2b2a27)}
+.bildschirm{position:relative;overflow:hidden;background:#000;padding:2.6%;border-radius:14%/6.6%}
+.bildschirm img{display:block;width:100%;height:auto;border-radius:11.5%/5.4%}
+.bildschirm::after{content:"";position:absolute;left:50%;top:3.3%;width:31%;height:3.9%;transform:translateX(-50%);background:#000;border-radius:999px}
 picture{display:block}
 
 /* Abschnitte */
@@ -175,10 +182,9 @@ code{font-size:.92em;background:var(--soft);border-radius:5px;padding:1px 5px}
   section{padding:64px 0}
   .einstieg{padding:44px 0 24px}
   .gitter,.schritte,.preise,.vertrauen{grid-template-columns:1fr}
-  .handy{width:30%;min-width:110px;border-width:6px;border-radius:24px;right:0}
+  .handy{width:30%;min-width:110px;right:0}
   .klein span:nth-child(3)::before{content:none}
   .klein span:nth-child(3){width:100%}
-  .handy img{border-radius:18px}
   .abschluss{border-radius:20px;padding:48px 20px}
 }
 .card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
