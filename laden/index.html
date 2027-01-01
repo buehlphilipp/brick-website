@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick laden</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Brick: Immobilienrechner für iPhone, iPad und im Browser.">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>
+// Weiterleitung für Werbelinks: iPhone und iPad in den App Store (mit Produktseite und Kampagnen-Kürzel),
+// alle anderen Geräte in die Web-App. Diese Seite speichert nichts und sendet nichts an einen Server.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ct = q.get('ct') || '';
+  var ppid = q.get('ppid') || '';
+  if (!/^[a-z0-9_]{1,40}$/.test(ct)) ct = 'web_laden';
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(ppid)) ppid = '';
+  var store = 'https://apps.apple.com/de/app/brick-immobilienrechner/id6840076302?' +
+    (ppid ? 'ppid=' + ppid + '&' : '') + 'pt=129885165&ct=' + ct + '&mt=8';
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  window.brickZiel = ios ? store : 'https://app.brick.philippbuehl.com';
+  location.replace(window.brickZiel);
+})();
+</script>
+</head>
+<body>
+<main><div class="wrap">
+<h1>Brick wird geöffnet …</h1>
+<p class="lead">Falls nichts passiert, wähle hier:</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<a class="appstore" href="https://apps.apple.com/de/app/brick-immobilienrechner/id6840076302?pt=129885165&amp;ct=web_laden&amp;mt=8" aria-label="Brick im App Store laden"><img class="hell" src="../bilder/appstore-black.svg" alt="Laden im App Store"><img class="dunkel" src="../bilder/appstore-white.svg" alt="Laden im App Store"></a>
+<a class="knopf neben" href="https://app.brick.philippbuehl.com">Im Browser öffnen</a>
+</p>
+</div></main>
+</body>
+</html>
